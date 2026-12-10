@@ -11,8 +11,9 @@ val SbtVersion_0_13 = "0.13.18"
 val SbtVersion_1_0 = "1.0.0"
 val SbtVersion_2 = "2.0.0-RC8"
 
-val SbtVersion_1_LatestForTests = "1.12.3"
-val SbtVersion_2_LatestForTests = "2.0.0-RC9"
+// Updated automatically by .github/workflows/update-scripted-sbt.yml, which relies on these names
+val ScriptedSbt1Version = "1.12.3"
+val ScriptedSbt2Version = "2.0.0-RC9"
 
 val sonatypeSettings: Seq[Def.Setting[?]] = Seq(
   licenses += ("Apache-2.0", url("https://www.apache.org/licenses/LICENSE-2.0.html")),
@@ -60,9 +61,9 @@ val scriptedTestsSettings: Seq[Def.Setting[?]] = Seq(
   scriptedSbt := {
     val version = sbtVersion.value
     if (version.startsWith("1"))
-      SbtVersion_1_LatestForTests
+      ScriptedSbt1Version
     else if (version.startsWith("2"))
-      SbtVersion_2_LatestForTests
+      ScriptedSbt2Version
     else
       scriptedSbt.value
   }
